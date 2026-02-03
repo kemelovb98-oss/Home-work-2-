@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Каталог фильмов</h1>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+        {% for movie in movies %}
+            <div class="card">
+                <h3>{{ movie.title }}</h3>
+                <p style="color: #666;">{{ movie.category.name }}</p>
+                <a href="{% url 'movie_detail' movie.pk %}" style="color: #3498db; font-weight: bold;">Подробнее</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

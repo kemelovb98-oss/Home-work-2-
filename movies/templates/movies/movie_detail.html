@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="card">
+        <h1>{{ movie.title }}</h1>
+        <p><strong>Категория:</strong> {{ movie.category.name }}</p>
+        <hr>
+        <p>{{ movie.description }}</p>
+        <br>
+        <a href="{% url 'movie_list' %}">← Назад</a>
+    </div>
+{% endblock %}
